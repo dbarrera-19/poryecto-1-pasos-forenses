@@ -31,3 +31,23 @@ Conecté WinSCP a Kali y descargué `disco.img` a la carpeta Documentos de Windo
 Monté la copia de WinSCP en `/mnt/disco_winscp`. El comando `lsblk -f` muestra los dos montajes con el mismo identificador de sistema de archivos. En la segunda copia también pude leer el mensaje original.
 
 ![Dos unidades montadas en WSL y contenido de prueba.txt](evidencias/05-comprobacion.webp)
+
+## 6. Disco virtual VHD en Ubuntu WSL
+
+### Identificación del disco
+
+Comparé la salida de `lsblk` antes y después de conectar `ubu.vhd`. El disco nuevo aparece como `/dev/sdf` y tiene 1 GiB. La raíz de Ubuntu sigue en `/dev/sde`.
+
+![Comparación de los discos antes y después de conectar el VHD](evidencias/06-disco-virtual.webp)
+
+### Creación de la partición
+
+Creé la primera partición del disco virtual. Con `lsblk` comprobé que `/dev/sdf1` aparece debajo de `/dev/sdf` y ocupa 1023 MiB.
+
+![Partición sdf1 dentro del disco virtual sdf](evidencias/07-particion.webp)
+
+### Lectura del archivo de prueba
+
+Con `ls -la ~/disco` comprobé que la carpeta contiene `prueba.txt`. Al ejecutar `cat ~/disco/prueba.txt` leí el mensaje «Hola soy Dani desde mi disco virtual».
+
+![Listado de la carpeta disco y lectura de prueba.txt](evidencias/08-mensaje.webp)
